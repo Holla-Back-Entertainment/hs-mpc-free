@@ -1,0 +1,36 @@
+--- a/framework/mpc_plugin.h
++++ b/framework/mpc_plugin.h
+@@ -356,6 +356,8 @@
+     virtual void process(ProcessContext& ctx) = 0;
+     // Optional: react immediately when a parameter changes (called from any thread; keep it trivial).
+     virtual void parameterChanged(int index, float plainValue) { (void)index; (void)plainValue; }
++    // Called for registered parameters absent from an older project chunk.
++    virtual void restoreMissingParameter(int index) { (void)index; }
+     // Optional: extra state beyond parameters (sequencer patterns, sample data...).
+     virtual void saveExtraState(std::vector<uint8_t>& out) { (void)out; }
+     virtual void loadExtraState(const uint8_t* data, size_t size) { (void)data; (void)size; }
+@@ -522,6 +524,7 @@
+         auto getU32 = [&](uint32_t& v) { if (pos + 4 > size) return false; v = 0; for (int i = 0; i < 4; ++i) v |= (uint32_t)data[pos + (size_t)i] << (8 * i); pos += 4; return true; };
+         uint32_t version = 0, n = 0;
+         if (!getU32(version) || !getU32(n)) return false;
++        std::vector<bool> restored(params_.size(), false);
+         for (uint32_t k = 0; k < n; ++k)
+         {
+             if (pos >= size) return false;
+@@ -534,6 +537,7 @@
+             for (int i = 0; i < numParams(); ++i)
+             {
+                 if (params_[(size_t)i].id != id) continue;
++                restored[(size_t)i] = true;
+                 const Param& pr = params_[(size_t)i];
+                 if (norm >= 0.0f && norm <= 1.0f && std::fabs(pr.toPlain(norm) - plain) <= 1e-4f * (1.0f + std::fabs(plain)))
+                     setNormalised(i, norm);
+@@ -542,6 +546,8 @@
+                 break;
+             }
+         }
++        for (int i = 0; i < numParams(); ++i)
++            if (!restored[(size_t)i]) restoreMissingParameter(i);
+         uint32_t extraLen = 0;
+         if (getU32(extraLen) && pos + extraLen <= size && extraLen > 0) loadExtraState(data + pos, extraLen);
+         stateLoadPending_.store(true, std::memory_order_release);

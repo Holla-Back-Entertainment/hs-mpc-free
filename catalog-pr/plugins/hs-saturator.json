@@ -1,0 +1,17 @@
+{
+  "id": "hs-saturator",
+  "name": "HS Saturator",
+  "author": "Henry Skillz",
+  "repo": "Holla-Back-Entertainment/hs-mpc-free",
+  "collection": "henry-skillz-free",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Soft-clip saturation with a Tone control and Mix, aimed at drums and bass.",
+  "style": "distortion",
+  "tags": [
+    "saturation",
+    "drums",
+    "bass"
+  ],
+  "asset_pattern": "Saturator-*-mpc-armv7.zip"
+}

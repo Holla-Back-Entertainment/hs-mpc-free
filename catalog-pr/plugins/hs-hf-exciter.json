@@ -1,0 +1,17 @@
+{
+  "id": "hs-hf-exciter",
+  "name": "HS HF Exciter",
+  "author": "Henry Skillz",
+  "repo": "Holla-Back-Entertainment/hs-mpc-free",
+  "collection": "henry-skillz-free",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Adds high-frequency harmonics to brighten the top end, with Frequency, Drive and Amount.",
+  "style": "distortion",
+  "tags": [
+    "exciter",
+    "air",
+    "brighten"
+  ],
+  "asset_pattern": "AirExciter-*-mpc-armv7.zip"
+}

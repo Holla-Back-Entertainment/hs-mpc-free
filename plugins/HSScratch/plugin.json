@@ -1,0 +1,17 @@
+{
+  "name": "HS-Scratch",
+  "manufacturer": "Henry Skillz",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "HSsc",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/hs-scratch-arm32.so",
+  "file64": "VST/hs-scratch-arm64.so",
+  "description": "Scrub the track's last 8 seconds like a hand on a record: turn Scrub to grab, turn back to play it reversed; it lets go after Release.",
+  "author": "Henry Skillz",
+  "url": "",
+  "license": "MIT"
+}

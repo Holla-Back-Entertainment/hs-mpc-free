@@ -1,0 +1,18 @@
+{
+  "kit": "mpc-red",
+  "pages": [
+    { "name": "PUMP",
+      "controls": [
+        { "param": "Input", "widget": "knob" },
+        { "param": "Ratio", "widget": "slider", "overlay": "menu" },
+        { "param": "Attack", "widget": "slider", "overlay": "menu" },
+        { "param": "Release", "widget": "slider", "overlay": "menu" },
+        { "param": "AtMod", "widget": "knob" },
+        { "param": "Output", "widget": "knob", "polarity": "bipolar" },
+        { "param": "Mix", "widget": "fader" },
+        { "param": "Det HP 110", "widget": "switch" },
+        { "param": "Sat", "widget": "switch" },
+        { "param": "Bypass", "widget": "switch" }
+      ] }
+  ]
+}

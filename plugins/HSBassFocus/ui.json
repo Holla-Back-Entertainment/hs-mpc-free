@@ -1,0 +1,11 @@
+{
+  "kit": "mpc-red",
+  "pages": [
+    { "name": "BASS FOCUS",
+      "controls": [
+        { "param": "Crossover", "widget": "knob" },
+        { "param": "Bass", "widget": "knob" },
+        { "param": "Mono Bass", "widget": "switch" }
+      ] }
+  ]
+}

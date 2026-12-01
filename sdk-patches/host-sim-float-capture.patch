@@ -1,0 +1,105 @@
+--- a/tools/host-sim/host_sim.cpp
++++ b/tools/host-sim/host_sim.cpp
+@@ -910,6 +910,7 @@
+     std::vector<std::vector<float>> inBufs, outBufs, sharedBufs;
+     std::vector<float*> inPtrs, outPtrs, sharedIn, sharedOut;
+     std::vector<int16_t>* wav = nullptr;
++    std::vector<float>* floatCapture = nullptr;
+     double sinePhase = 0.0;
+     std::mt19937 noiseRng{12345};
+     bool eventsEveryBlock;
+@@ -1015,6 +1016,17 @@
+             res.all.add(blockStats);
+             if (pos >= tailStart) res.tail.add(blockStats);
+ 
++            if (capture && floatCapture)
++            {
++                const float* l = outs[0];
++                const float* r = outs[(size_t)std::min(1, numOut - 1)];
++                for (int i = 0; i < frames; ++i)
++                {
++                    floatCapture->push_back(l[i]);
++                    floatCapture->push_back(r[i]);
++                }
++            }
++
+             if (capture && wav)
+             {
+                 const float* l = outs[0];
+@@ -1073,12 +1085,36 @@
+     return true;
+ }
+ 
++// Interleaved stereo IEEE 754 float32, little endian, with no scaling or clipping.
++static bool writeFloatCapture(const std::string& path, const std::vector<float>& samples)
++{
++    static_assert(sizeof(float) == sizeof(uint32_t), "expected float32");
++    FILE* file = std::fopen(path.c_str(), "wb");
++    if (!file) return false;
++    for (float sample : samples)
++    {
++        uint32_t bits;
++        std::memcpy(&bits, &sample, sizeof(bits));
++        const unsigned char bytes[] = {
++            (unsigned char)bits, (unsigned char)(bits >> 8),
++            (unsigned char)(bits >> 16), (unsigned char)(bits >> 24)
++        };
++        if (std::fwrite(bytes, 1, sizeof(bytes), file) != sizeof(bytes))
++        {
++            std::fclose(file);
++            return false;
++        }
++    }
++    return std::fclose(file) == 0;
++}
++
+ struct TestOptions
+ {
+     double seconds = 2.0;
+     double sr = 44100.0;
+     int block = 128;
+     std::string wav;
++    std::string floatPath;
+     std::vector<int> notes{60};
+     bool verbose = false, playing = false;
+     unsigned seed = 1234;
+@@ -1138,6 +1174,8 @@
+     Renderer r(p, rep);
+     std::vector<int16_t> wavData;
+     if (!opt.wav.empty()) r.wav = &wavData;
++    std::vector<float> floatData;
++    if (!opt.floatPath.empty()) r.floatCapture = &floatData;
+ 
+     // ---- main render --------------------------------------------------------
+     rep.section("Render");
+@@ -1383,6 +1421,14 @@
+         else rep.warn("could not write %s", opt.wav.c_str());
+     }
+ 
++    if (!opt.floatPath.empty())
++    {
++        if (writeFloatCapture(opt.floatPath, floatData))
++            rep.info("wrote %s (%zu stereo frames, float32le, main pass only)", opt.floatPath.c_str(), floatData.size() / 2);
++        else
++            rep.fail("could not write %s", opt.floatPath.c_str());
++    }
++
+     std::printf("\nResult: %s  (%d passed, %d warnings, %d failures)\n",
+                 rep.fails ? "FAIL" : (rep.warns ? "PASS with warnings" : "PASS"), rep.passes, rep.warns, rep.fails);
+     return rep.fails ? 1 : 0;
+@@ -1403,6 +1449,7 @@
+         "      --sr N          sample rate (default 44100, the MPC's rate)\n"
+         "      --block N       frames per process call (default 128)\n"
+         "      --wav out.wav   write the main pass as 16-bit stereo WAV\n"
++        "      --float-out FILE write the main pass as raw stereo float32le\n"
+         "      --notes a,b,c   MIDI notes to play for instruments (default 60)\n"
+         "      --playing       report the transport as playing\n"
+         "      --seed N        seed for the random parameter tests (default 1234)\n"
+@@ -1436,6 +1483,7 @@
+         else if (a == "--sr") opt.sr = std::atof(next("--sr"));
+         else if (a == "--block") opt.block = std::atoi(next("--block"));
+         else if (a == "--wav") opt.wav = next("--wav");
++        else if (a == "--float-out") opt.floatPath = next("--float-out");
+         else if (a == "--seed") opt.seed = (unsigned)std::strtoul(next("--seed"), nullptr, 10);
+         else if (a == "--notes")
+         {

@@ -1,0 +1,17 @@
+{
+  "name": "HS-Saturator",
+  "manufacturer": "Henry Skillz",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "HSsa",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/hs-saturator-arm32.so",
+  "file64": "VST/hs-saturator-arm64.so",
+  "description": "Saturation for drums and bass.",
+  "author": "Henry Skillz",
+  "url": "",
+  "license": "MIT"
+}

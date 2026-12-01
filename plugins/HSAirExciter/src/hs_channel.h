@@ -1,0 +1,1 @@
+../../dsp/kit/src/fx/hs_channel.h

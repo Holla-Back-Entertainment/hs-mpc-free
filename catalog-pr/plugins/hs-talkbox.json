@@ -1,0 +1,17 @@
+{
+  "id": "hs-talkbox",
+  "name": "HS Talkbox",
+  "author": "Henry Skillz",
+  "repo": "Holla-Back-Entertainment/hs-mpc-free",
+  "collection": "henry-skillz-free",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Talkbox you sing into: your pitch picks an in-key note and your mouth shapes the synth.",
+  "style": "pitch-vocal",
+  "tags": [
+    "talkbox",
+    "vocoder",
+    "voice"
+  ],
+  "asset_pattern": "Talkbox-*-mpc-armv7.zip"
+}

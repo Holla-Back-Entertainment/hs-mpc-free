@@ -1,0 +1,17 @@
+{
+  "name": "HS-HF Exciter",
+  "manufacturer": "Henry Skillz",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "HSae",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/hs-air-exciter-arm32.so",
+  "file64": "VST/hs-air-exciter-arm64.so",
+  "description": "Adds brightness to the top end.",
+  "author": "Henry Skillz",
+  "url": "",
+  "license": "MIT"
+}

@@ -1,0 +1,35 @@
+{
+  "kit": "mpc-red",
+  "pages": [
+    { "name": "CHARACTER",
+      "controls": [
+        { "param": "Circuit", "widget": "slider", "overlay": "menu" },
+        { "param": "Drive", "widget": "knob" },
+        { "param": "Wet", "widget": "knob", "polarity": "bipolar" } ] },
+    { "name": "FILTER",
+      "controls": [
+        { "param": "Filter", "widget": "slider", "overlay": "menu" },
+        { "param": "Freq", "widget": "knob" },
+        { "param": "Reso", "widget": "knob" } ] },
+    { "name": "DIRT + EQ",
+      "controls": [
+        { "param": "Dirt", "widget": "knob" },
+        { "param": "EQ Low", "widget": "knob", "polarity": "bipolar" },
+        { "param": "EQ High", "widget": "knob", "polarity": "bipolar" } ] },
+    { "name": "ENVELOPE",
+      "controls": [
+        { "param": "Env Depth", "widget": "knob", "polarity": "bipolar" },
+        { "param": "Env Attack", "widget": "knob" },
+        { "param": "Env Release", "widget": "knob" } ] },
+    { "name": "LFO",
+      "controls": [
+        { "param": "LFO Depth", "widget": "knob", "polarity": "bipolar" },
+        { "param": "LFO Speed", "widget": "knob" },
+        { "param": "LFO Wave", "widget": "slider", "overlay": "menu" } ] },
+    { "name": "OUTPUT",
+      "controls": [
+        { "param": "Freq Pan", "widget": "knob", "polarity": "bipolar" },
+        { "param": "Mix", "widget": "fader" },
+        { "param": "Volume", "widget": "knob", "polarity": "bipolar" } ] }
+  ]
+}

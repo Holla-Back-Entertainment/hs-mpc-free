@@ -1,0 +1,17 @@
+{
+  "id": "hs-heat",
+  "name": "HS Heat",
+  "author": "Henry Skillz",
+  "repo": "Holla-Back-Entertainment/hs-mpc-free",
+  "collection": "henry-skillz-free",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Eight drive circuits into a multimode filter, with dirt, a 2-band EQ, an envelope follower and an LFO.",
+  "style": "distortion",
+  "tags": [
+    "drive",
+    "filter",
+    "lfo"
+  ],
+  "asset_pattern": "Heat-*-mpc-armv7.zip"
+}

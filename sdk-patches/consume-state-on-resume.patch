@@ -1,0 +1,11 @@
+--- a/framework/mpc_plugin.h
++++ b/framework/mpc_plugin.h
+@@ -421,6 +421,8 @@
+     void internalSetBlockSize(int bs) { blockSize_ = bs; prepared_ = false; }
+     void internalResume()
+     {
++        // This reset consumes any bank loaded before resume. Later loads still reset on the audio thread.
++        stateLoadPending_.exchange(false, std::memory_order_acq_rel);
+         if (!prepared_) { prepare(sampleRate_, blockSize_); prepared_ = true; }
+         reset();
+         numMidiIn_ = 0;

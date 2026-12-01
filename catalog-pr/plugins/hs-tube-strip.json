@@ -1,0 +1,18 @@
+{
+  "id": "hs-tube-strip",
+  "name": "HS Tube Strip",
+  "author": "Henry Skillz",
+  "repo": "Holla-Back-Entertainment/hs-mpc-free",
+  "collection": "henry-skillz-free",
+  "kind": "effect",
+  "license": "MIT",
+  "summary": "Tube channel strip: drive, high-pass, opto compressor and 4-band EQ with a side-chain EQ.",
+  "style": "mixing",
+  "tags": [
+    "channel-strip",
+    "tube",
+    "compressor",
+    "eq"
+  ],
+  "asset_pattern": "TubeStrip-*-mpc-armv7.zip"
+}

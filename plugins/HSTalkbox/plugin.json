@@ -1,0 +1,17 @@
+{
+  "name": "HS-Talkbox",
+  "manufacturer": "Henry Skillz",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "HStb",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/hs-talkbox-arm32.so",
+  "file64": "VST/hs-talkbox-arm64.so",
+  "description": "Talkbox you sing into: your pitch picks an in-key note, your mouth shapes the synth.",
+  "author": "Henry Skillz",
+  "url": "",
+  "license": "MIT"
+}

@@ -1,0 +1,50 @@
+diff --git a/tools/build.py b/tools/build.py
+index cdbbe32..bbb20c8 100644
+--- a/tools/build.py
++++ b/tools/build.py
+@@ -405,10 +405,34 @@ class Builder:
+             raise BuildError("%s build reported success but %s was not created" % (label, output))
+         log("  [%s] ok (%s, %.1fs)" % (label, human_size(output), time.time() - t0))
+ 
++    def c_objects(self, label, target_flags):
++        """Compiles src/*.c as C (not C++) into build/obj/<label>/ and returns the object paths.
++        HS local patch: lets plain-C DSP link into a plugin unchanged. zig toolchain only."""
++        src_dir = os.path.join(self.project, "src")
++        c_files = sorted(os.path.join(src_dir, f) for f in os.listdir(src_dir) if f.endswith(".c"))
++        if not c_files:
++            return []
++        if self.toolchain != "zig":
++            raise BuildError("src/*.c files need the zig toolchain (HS local patch)")
++        obj_dir = os.path.join(self.project, "build", "obj", label)
++        os.makedirs(obj_dir, exist_ok=True)
++        cflags = [f for f in self.common_flags() if f not in ("-std=c++17", "-shared", "-fvisibility-inlines-hidden")]
++        objects = []
++        for c in c_files:
++            obj = os.path.join(obj_dir, os.path.basename(c)[:-2] + ".o")
++            code, out = run(self.zig + ["cc", "-std=gnu11", "-c"] + cflags + target_flags + ["-o", obj, c])
++            if out.strip():
++                log(out.rstrip())
++            if code != 0:
++                raise BuildError("%s: compiling %s failed" % (label, os.path.basename(c)))
++            objects.append(obj)
++        return objects
++
+     def build_native(self, output):
+         flags = self.common_flags()
+         if self.toolchain == "zig":
+-            argv = self.zig + ["c++"] + flags + native_target_flags_for_zig() + ["-o", output] + self.sources
++            argv = (self.zig + ["c++"] + flags + native_target_flags_for_zig() + ["-o", output] + self.sources
++                    + self.c_objects("native", native_target_flags_for_zig()))
+         else:
+             if not self.system_cxx:
+                 warn("no native C++ compiler found (c++/g++/clang++); skipping the native build and host_sim.\n"
+@@ -525,7 +549,8 @@ class Builder:
+         if self.version_script_ok:
+             flags.append("-Wl,--version-script=" + EXPORTS_MAP)
+         if self.toolchain == "zig":
+-            argv = self.zig + ["c++"] + flags + ["-target", zig_target, "-mcpu=" + zig_cpu, "-o", output] + self.sources
++            tflags = ["-target", zig_target, "-mcpu=" + zig_cpu]
++            argv = self.zig + ["c++"] + flags + tflags + ["-o", output] + self.sources + self.c_objects(target, tflags)
+         else:
+             argv = [gcc] + flags + gcc_arch + ["-static-libstdc++", "-static-libgcc", "-o", output] + self.sources
+             if self.toolchain == "docker":

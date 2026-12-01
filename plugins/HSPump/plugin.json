@@ -1,0 +1,17 @@
+{
+  "name": "HS-Pump",
+  "manufacturer": "Henry Skillz",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "HsPu",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/hs-pump-arm32.so",
+  "file64": "VST/hs-pump-arm64.so",
+  "description": "Stepped feedback compressor with Opto release, attack modifier and output saturation.",
+  "author": "Henry Skillz",
+  "url": "",
+  "license": "MIT"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "HS-Tube Strip",
+  "manufacturer": "Henry Skillz",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "HStu",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/hs-tube-strip-arm32.so",
+  "file64": "VST/hs-tube-strip-arm64.so",
+  "description": "Tube channel strip: tube drive, high-pass, opto compressor and four-band EQ with order switch.",
+  "author": "Henry Skillz",
+  "url": "",
+  "license": "MIT"
+}

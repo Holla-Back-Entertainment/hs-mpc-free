@@ -1,0 +1,17 @@
+{
+  "name": "HS-Heat",
+  "manufacturer": "Henry Skillz",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "HSht",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "file32": "VST/hs-heat-arm32.so",
+  "file64": "VST/hs-heat-arm64.so",
+  "description": "Eight drive circuits into a multimode filter with envelope and LFO, two-band EQ and mix.",
+  "author": "Henry Skillz",
+  "url": "",
+  "license": "MIT"
+}

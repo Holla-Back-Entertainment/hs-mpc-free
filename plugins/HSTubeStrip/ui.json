@@ -1,0 +1,33 @@
+{
+  "kit": "mpc-red",
+  "pages": [
+    { "name": "TUBE",
+      "controls": [
+        { "param": "Drive", "widget": "knob" },
+        { "param": "HPF", "widget": "knob" },
+        { "param": "Output", "widget": "knob", "polarity": "bipolar" },
+        { "param": "Bypass", "widget": "switch" }
+      ] },
+    { "name": "COMP",
+      "controls": [
+        { "param": "Threshold", "widget": "knob" },
+        { "param": "Ratio", "widget": "knob" },
+        { "param": "Attack", "widget": "knob" },
+        { "param": "Release", "widget": "knob" },
+        { "param": "EQ First", "widget": "slider", "overlay": "menu" },
+        { "param": "SC EQ", "widget": "switch" }
+      ] },
+    { "name": "EQ",
+      "controls": [
+        { "param": "Bass Freq", "widget": "slider", "overlay": "menu" },
+        { "param": "Bass Gain", "widget": "knob", "polarity": "bipolar" },
+        { "param": "LM Freq", "widget": "knob" },
+        { "param": "LM Gain", "widget": "knob", "polarity": "bipolar" },
+        { "param": "HM Freq", "widget": "knob" },
+        { "param": "HM Gain", "widget": "knob", "polarity": "bipolar" },
+        { "param": "Treble Freq", "widget": "slider", "overlay": "menu" },
+        { "param": "Treble Gain", "widget": "knob", "polarity": "bipolar" },
+        { "param": "High Q", "widget": "slider", "overlay": "menu" }
+      ] }
+  ]
+}
