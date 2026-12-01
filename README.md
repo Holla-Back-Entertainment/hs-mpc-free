@@ -1,6 +1,6 @@
 # Henry Skillz free MPC plugins
 
-Eight free effects for the Akai MPC (OS 3.10.1+), built with the official plugin SDK. MIT licensed.
+Eight free effects for the **Akai MPC Sample**, built with the official plugin SDK. MIT licensed. (MPC Sample only for now: other MPCs are not claimed or tested.)
 
 | Plugin | What it does |
 |---|---|
@@ -13,7 +13,7 @@ Eight free effects for the Akai MPC (OS 3.10.1+), built with the official plugin
 | HS Scratch | Scrub the audio with the pad or fader, with backwards playback |
 | HS Talkbox | Sing in; your pitch picks an in-key synth note and your mouth shapes it |
 
-**Install:** download a release zip, put the plugin folder in `VST2 Plugins` on the MPC's internal drive, turn on
+**Install:** download a release zip, put the plugin folder in the Sample's plugin folder, turn on
 Enhancements and External Plugin Support. Or use the [Open MPC](https://open-mpc.github.io) Plugin Manager.
 
 **Build:** each `HS*` folder is an SDK project. Get the SDK from inMusic, apply `sdk-patches/`, then follow its build steps.
