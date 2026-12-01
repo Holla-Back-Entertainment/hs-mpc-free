@@ -6,7 +6,7 @@ Akai Professional and MPC are trademarks of their respective owners.
 ## Third-party code
 | Part | Origin | Licence |
 |---|---|---|
-| `plugins/*/src/ladspa.h` | LADSPA 1.1 API header | LGPL-2.1-or-later (see the header) |
+| `HS*/src/ladspa.h` | LADSPA 1.1 API header | LGPL-2.1-or-later (see the header) |
 | Build framework (not included; fetched when you build) | inMusic `mpc-plugin-builder-sdk` | MIT, copyright 2026 inMusic Brands, Inc. |
 | `sdk-patches/` | Small patches to that SDK's build tool | MIT, same as the SDK |
 

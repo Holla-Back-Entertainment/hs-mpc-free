@@ -13,5 +13,5 @@
     "opto",
     "pumping"
   ],
-  "asset_pattern": "Pump-*-mpc-armv7.zip"
+  "asset_pattern": "HS-Pump-*-mpc-armv7.zip"
 }

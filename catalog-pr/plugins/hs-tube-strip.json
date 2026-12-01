@@ -14,5 +14,5 @@
     "compressor",
     "eq"
   ],
-  "asset_pattern": "TubeStrip-*-mpc-armv7.zip"
+  "asset_pattern": "HS-Tube-Strip-*-mpc-armv7.zip"
 }

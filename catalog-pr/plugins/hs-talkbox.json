@@ -13,5 +13,5 @@
     "vocoder",
     "voice"
   ],
-  "asset_pattern": "Talkbox-*-mpc-armv7.zip"
+  "asset_pattern": "HS-Talkbox-*-mpc-armv7.zip"
 }

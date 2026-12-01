@@ -1,0 +1,5 @@
+#ifndef HS_SCRATCH_H
+#define HS_SCRATCH_H
+enum { HS_SCRATCH_ID = 0x48530A };
+enum { SC_TRAVEL, SC_RELEASE, SC_SMOOTH, SC_COUNT };
+#endif

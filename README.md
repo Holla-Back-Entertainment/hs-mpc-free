@@ -16,7 +16,7 @@ Eight free effects for the Akai MPC (OS 3.10.1+), built with the official plugin
 **Install:** download a release zip, put the plugin folder in `VST2 Plugins` on the MPC's internal drive, turn on
 Enhancements and External Plugin Support. Or use the [Open MPC](https://open-mpc.github.io) Plugin Manager.
 
-**Build:** each folder under `plugins/` is an SDK project. Get the SDK from inMusic, apply `sdk-patches/`, then follow its build steps.
+**Build:** each `HS*` folder is an SDK project. Get the SDK from inMusic, apply `sdk-patches/`, then follow its build steps.
 Not tested on hardware: see each release's notes for the device it was checked on. Back up before installing.
 
 Licence: [MIT](LICENSE). Third-party: [NOTICE.md](NOTICE.md).
