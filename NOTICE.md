@@ -1,7 +1,7 @@
 # Notices
 
 Independent community work. Not affiliated with or endorsed by Akai Professional or inMusic Brands, Inc.
-Akai Professional and MPC are trademarks of their respective owners.
+Akai Professional and MPC are trademarks of their respective owners. Elektron, Analog Heat, Empirical Labs, PUMP and Avalon are named only to say what HS Heat, HS Pump and HS Tube Strip follow; no affiliation.
 
 ## Third-party code
 | Part | Origin | Licence |
