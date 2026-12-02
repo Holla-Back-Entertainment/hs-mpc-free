@@ -1,6 +1,7 @@
 # Notices
 
 Independent community work. Not affiliated with or endorsed by Akai Professional or inMusic Brands, Inc.
+D.S.B (the "DSB" mark on the skins) and the orbit emblem are brands of Holla Back Entertainment, the publisher of these plugins; no third-party logos appear in the skins.
 Akai Professional and MPC are trademarks of their respective owners. Elektron, Analog Heat, Empirical Labs, PUMP and Avalon are named only to say what HS Heat, HS Pump and HS Tube Strip follow; no affiliation.
 
 ## Third-party code
