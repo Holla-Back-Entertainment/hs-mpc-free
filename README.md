@@ -1,6 +1,6 @@
 # Henry Skillz free MPC plugins
 
-Eight free effects for the **Akai MPC Sample**, built with the official plugin SDK. MIT licensed. (MPC Sample only for now: other MPCs are not claimed or tested.)
+Eight free effects for the **Akai MPC Sample on firmware 1.4**, built with the official plugin SDK. MIT licensed. Developer-tested on 1.4. On firmware 1.3 the stock app loads them but has no screen or controls for them, so they are not usable there. Not claimed for other MPCs.
 
 | Plugin | What it does |
 |---|---|
