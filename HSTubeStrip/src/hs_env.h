@@ -1,6 +1,6 @@
 #ifndef HS_ENV_H
 #define HS_ENV_H
-/* The HS key bus: a Pump or Crush sends its input level on bus A-D, and a Pump or Crush
+/* The HS key bus: a compressor sends its input level on bus A-D, and a compressor
    on another track keys its compressor from that bus (sidechain ducking). Every HS instance lives
    in this one library, so a static array is the whole bus. */
 enum { HS_ENV_BUSES = 4 };

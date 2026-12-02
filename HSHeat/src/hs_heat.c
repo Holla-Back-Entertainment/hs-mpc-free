@@ -6,7 +6,7 @@
  *   FREQ PAN spreads L/R cutoff in opposite directions; envelope follower and LFO (TRI SINE SQR SAW
  *   EXP RAMP RND) both have a hard-wired route to cutoff.
  * GUESSED (marked "guess"): every gain, frequency, voicing, curve, time and rate. The EQ corners
- *   follow one user's MKI measurement (low shelf ~200 Hz, high shelf ~2.5 kHz). */
+ *   (low shelf ~200 Hz, high shelf ~2.5 kHz). */
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -25,14 +25,14 @@ struct circuit {
     float post_lp_hz, post_db;
 };
 static const struct circuit circuits[8] = {
-    /* Clean Boost: loud, overdriven-mixer at the top */  {0, 1000, 0, 0,     0, 20, 0,   2, TANH, 20000, 0},
-    /* Saturation: tape, woolly and warm */                {2, 1000, 0, -2,    0, 24, .1f, 1, TANH, 9000, 0},
-    /* Enhancement: tube glow and sheen */                 {0, 2500, 2, 3,     0, 24, .25f, 1, TANH, 16000, 0},
-    /* Mid Drive: mid-range body */                        {-3, 900, 7, -2,    6, 36, .05f, 1, TANH, 8000, -2},
-    /* Rough Crunch: gritty, worn */                       {0, 1500, 3, 0,     8, 40, .2f, 1, HARD, 7000, -4},
-    /* Classic Dist: upper mids, acid bass */              {-4, 1800, 8, 0,   10, 44, 0,   1, HARD, 5500, -5},
-    /* Round Fuzz: lots of harmonics, upper octave */      {2, 600, 0, -3,    15, 50, .3f, 1, FUZZ, 6000, -6},
-    /* High Gain: maxed out */                             {-6, 1200, 4, 2,   20, 56, .1f, 1, TWO_STAGE, 6500, -7},
+    /* Boost: loud, overdriven-mixer at the top */  {0, 1000, 0, 0,     0, 20, 0,   2, TANH, 20000, 0},
+    /* Warm: tape, woolly and warm */                {2, 1000, 0, -2,    0, 24, .1f, 1, TANH, 9000, 0},
+    /* Air: tube glow and sheen */                 {0, 2500, 2, 3,     0, 24, .25f, 1, TANH, 16000, 0},
+    /* Mid Push: mid-range body */                        {-3, 900, 7, -2,    6, 36, .05f, 1, TANH, 8000, -2},
+    /* Crunch: gritty, worn */                       {0, 1500, 3, 0,     8, 40, .2f, 1, HARD, 7000, -4},
+    /* Distort: upper mids, acid bass */              {-4, 1800, 8, 0,   10, 44, 0,   1, HARD, 5500, -5},
+    /* Fuzz: lots of harmonics, upper octave */      {2, 600, 0, -3,    15, 50, .3f, 1, FUZZ, 6000, -6},
+    /* Lead: maxed out */                             {-6, 1200, 4, 2,   20, 56, .1f, 1, TWO_STAGE, 6500, -7},
 };
 
 struct biquad { float b0, b1, b2, a1, a2, z1[2], z2[2]; };

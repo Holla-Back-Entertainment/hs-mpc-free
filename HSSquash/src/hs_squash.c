@@ -1,4 +1,4 @@
-/* HS Pump: a stepped feedback compressor with an Opto release, attack modifier and output saturation.
+/* HS Squash: a stepped feedback compressor with an Opto release, attack modifier and output saturation.
  * DESIGN: ratio list incl. 1:1; attack and release steps; release
  *   step 8 is Opto with a program-dependent tail; feedback detector taken before the Sat stage;
  *   110 Hz detector HP; 12:1/20:1 and 4:1/6:1 sit at higher thresholds than 8:1/10:1; .5 s and Opto
@@ -12,7 +12,7 @@
 #include <string.h>
 
 #include "ladspa.h"
-#include "hs_pump.h"
+#include "hs_squash.h"
 #include "hs_env.h"
 
 enum { IL, IR, OL, OR, FIRST, PORTS = FIRST + PU_COUNT, RATIOS = 9, STEPS = 8, OPTO = 7 };
@@ -26,7 +26,7 @@ static const float release_ms[STEPS] = {50, 100, 150, 200, 250, 300, 500, 300}; 
 static const float LONG_RELEASE_THRESHOLD_DB = -2;   /* guess: .5 s and Opto lower the threshold */
 static const float OPTO_TAIL_DB = 4, OPTO_CHARGE_MS = 600, OPTO_TAIL_MS = 2500;  /* guess */
 
-struct pump {
+struct squash {
     float *port[PORTS];
     unsigned long rate;
     float values[PU_COUNT];
@@ -67,7 +67,7 @@ static LADSPA_Handle instantiate(const LADSPA_Descriptor *d, unsigned long rate)
 {
     (void)d;
     if (!rate) return NULL;
-    struct pump *s = calloc(1, sizeof *s);
+    struct squash *s = calloc(1, sizeof *s);
     if (s) {
         s->rate = rate;
         s->opto_charge = coef(rate, OPTO_CHARGE_MS);
@@ -84,7 +84,7 @@ static LADSPA_Handle instantiate(const LADSPA_Descriptor *d, unsigned long rate)
 
 static void activate(LADSPA_Handle h)
 {
-    struct pump *s = h;
+    struct squash *s = h;
     s->ready = 0;
     s->gr = s->tail = s->onset = 0;
     for (int c = 0; c < 2; ++c) s->z1[c] = s->z2[c] = s->lp[c] = s->dc_x[c] = s->dc_y[c] = 0;
@@ -92,11 +92,11 @@ static void activate(LADSPA_Handle h)
 
 static void connect(LADSPA_Handle h, unsigned long port, LADSPA_Data *p)
 {
-    struct pump *s = h;
+    struct squash *s = h;
     if (port < PORTS) s->port[port] = p;
 }
 
-static void configure(struct pump *s, const float *v)
+static void configure(struct squash *s, const float *v)
 {
     int r = (int)lroundf(v[PU_RATIO]), a = (int)lroundf(v[PU_ATTACK]), rel = (int)lroundf(v[PU_RELEASE]);
     float R = ratio_value[r];
@@ -128,7 +128,7 @@ static void configure(struct pump *s, const float *v)
     s->ready = 1;
 }
 
-static inline float computer(const struct pump *s, float level)
+static inline float computer(const struct squash *s, float level)
 {
     float over = level - s->threshold, half = .5f*s->knee;
     if (over <= -half) return 0;
@@ -145,7 +145,7 @@ static inline float sat_curve(float x)
     return a <= .5f ? x : copysignf(.5f + .5f*tanhf((a-.5f)*2), x);
 }
 
-static inline float saturate(struct pump *s, float x, int c)
+static inline float saturate(struct squash *s, float x, int c)
 {
     float y = sat_curve(x*s->sat_in)*s->sat_out;
     s->lp[c] += s->sat_lp*(y - s->lp[c]);
@@ -156,7 +156,7 @@ static inline float saturate(struct pump *s, float x, int c)
 
 static void run(LADSPA_Handle h, unsigned long frames)
 {
-    struct pump *s = h;
+    struct squash *s = h;
     if (!s->port[IL] || !s->port[IR] || !s->port[OL] || !s->port[OR]) return;
     float v[PU_COUNT];
     for (int i = 0; i < PU_COUNT; ++i) {
@@ -227,9 +227,9 @@ static void run(LADSPA_Handle h, unsigned long frames)
 }
 
 /* Gain reduction in dB the last block ended on, for a panel meter (same as hs_tube_strip_gr). */
-float hs_pump_gr(const void *handle)
+float hs_squash_gr(const void *handle)
 {
-    const struct pump *s = handle;
+    const struct squash *s = handle;
     return s->atmod ? s->onset : s->gr + s->tail;
 }
 
@@ -244,10 +244,10 @@ static const char *const names[] = {
     "Output (dB)", "Mix (%)", "Bypass", "Key In (Own,A,B,C,D)", "Key Send (Off,A,B,C,D)", HS_MOD_NAMES
 };
 _Static_assert(sizeof names / sizeof *names == PORTS && sizeof types / sizeof *types == PORTS &&
-               sizeof defaults / sizeof *defaults == PU_COUNT, "Pump port count");
+               sizeof defaults / sizeof *defaults == PU_COUNT, "Squash port count");
 
-LADSPA_Descriptor hs_pump_descriptor = {
-    .UniqueID = HS_PUMP_ID, .Label = "hs_pump", .Name = "HS Pump",
+LADSPA_Descriptor hs_squash_descriptor = {
+    .UniqueID = HS_SQUASH_ID, .Label = "hs_squash", .Name = "HS Squash",
     .Maker = "SampQOL Lab", .Copyright = "Prototype",
     .Properties = LADSPA_PROPERTY_HARD_RT_CAPABLE,
     .PortCount = PORTS, .PortDescriptors = types, .PortNames = names, .PortRangeHints = hints,

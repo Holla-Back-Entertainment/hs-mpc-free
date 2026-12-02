@@ -13,8 +13,8 @@ class HSHeat : public hs::LadspaEffect
 {
 public:
     HSHeat() : hs::LadspaEffect(0x485309, "HS-Heat", MPC_FOURCC('H','S','h','t'), {
-        {"circuit", "Circuit", {"Clean Boost", "Saturation", "Enhancement", "Mid Drive", "Rough Crunch",
-                                "Classic Dist", "Round Fuzz", "High Gain"}, -1, false, 1},
+        {"circuit", "Circuit", {"Boost", "Warm", "Air", "Mid Push", "Crunch",
+                                "Distort", "Fuzz", "Lead"}, -1, false, 1},
         {"drive", "Drive", {}, 0, false, 2},   // 2, not the LOW hint (32): -12 dBFS at 1 kHz then lands within 0.1 dB
         {"wet_db", "Wet"},
         {"filter_type", "Filter", {"Off", "LP2 12 dB", "LP1 6 dB", "Band Pass", "HP1 6 dB", "HP2 12 dB",

@@ -6,7 +6,7 @@ Eight free effects for the **Akai MPC Sample on firmware 1.3 and 1.4**, built wi
 |---|---|
 | HS Saturator | Soft-clip saturation with Tone and Mix |
 | HS HF Exciter | Adds high-frequency harmonics |
-| HS Pump | Stepped feedback compressor with Opto release, AtMod and output saturation |
+| HS Squash | Stepped feedback compressor with Opto release, AtMod and output saturation |
 | HS Heat | Eight drive circuits into a multimode filter, with EQ, envelope follower and LFO |
 | HS Tube Strip | Tube drive, high-pass, opto compressor and 4-band EQ |
 | HS Bass Focus | Mono the lows below a crossover, highs untouched |
@@ -19,6 +19,6 @@ Enhancements and External Plugin Support. Or use the [Open MPC](https://open-mpc
 **Build:** each `HS*` folder is an SDK project. Get the SDK from inMusic, apply `sdk-patches/`, then follow its build steps.
 No hardware test is recorded yet (`tested.json` is empty). Back up before installing.
 
-**What they follow.** Independent DSP, not affiliated with any maker. HS Heat follows the Elektron Analog Heat, HS Pump follows the Empirical Labs PUMP and HS Tube Strip follows the control ranges of the Avalon VT-737sp. Those names belong to their owners.
+**What they follow.** Independent DSP, not affiliated with any maker. HS Heat follows the Elektron Analog Heat, HS Squash follows the Empirical Labs PUMP and HS Tube Strip follows the control ranges of the Avalon VT-737sp. Those names belong to their owners.
 
 Licence: [MIT](LICENSE). Third-party: [NOTICE.md](NOTICE.md).

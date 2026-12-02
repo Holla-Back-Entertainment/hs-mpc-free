@@ -3368,14 +3368,14 @@
             {
                 "key": "Parameter 0",
                 "value": [
-                    "Clean Boost",
-                    "Saturation",
-                    "Enhancement",
-                    "Mid Drive",
-                    "Rough Crunch",
-                    "Classic Dist",
-                    "Round Fuzz",
-                    "High Gain"
+                    "Boost",
+                    "Warm",
+                    "Air",
+                    "Mid Push",
+                    "Crunch",
+                    "Distort",
+                    "Fuzz",
+                    "Lead"
                 ]
             },
             {
