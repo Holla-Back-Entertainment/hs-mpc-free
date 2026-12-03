@@ -1,6 +1,6 @@
 # Henry Skillz free MPC plugins
 
-Eight free effects for the **Akai MPC Sample on firmware 1.3 and 1.4**, built with the official plugin SDK. MIT licensed. What a plugin shows on screen depends on what the unit is running (stock, SampQOL or another host). Not claimed for other MPCs.
+Eight free effects for the **Akai MPC Sample on firmware 1.4**, built with the official plugin SDK. MIT licensed. Plugins are a firmware 1.4 feature: stock 1.3 cannot load them, and on 1.3 they would need a host that adds plugin support. What a plugin shows on screen depends on what the unit is running. Not claimed for other MPCs.
 
 | Plugin | What it does |
 |---|---|
