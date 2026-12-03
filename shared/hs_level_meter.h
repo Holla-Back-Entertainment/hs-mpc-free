@@ -17,7 +17,7 @@
 //
 // It also gives every plugin host soft bypass: with an insert OFF the MPC keeps calling process(), the audio
 // passes dry and the meters fall to the floor. Without it the MPC stops calling process() and the meters freeze
-// (the GR meter probe on the One, 19 Nov 2026). A base that already soft-bypasses (LadspaEffect with a GR meter)
+// (the GR meter probe on a standalone MPC, 19 Nov 2026). A base that already soft-bypasses (LadspaEffect with a GR meter)
 // keeps doing its own pass-through so its GR meter falls too.
 #pragma once
 

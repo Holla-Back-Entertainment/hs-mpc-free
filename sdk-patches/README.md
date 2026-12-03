@@ -11,7 +11,7 @@ Re-apply after a fresh clone or a `git pull` that drops it:
 Symptom when it's missing: C++ compile errors on the `.c` files.
 
 `plugin-bypass-hook.patch` adds optional soft bypass to `mpc::Plugin` (`canBypass()` / `setBypass()`;
-the SDK answered canDo "bypass" with -1). Probed on the One 19 Nov 2026: with -1 the MPC stops calling
+the SDK answered canDo "bypass" with -1). Probed on a standalone MPC, 19 Nov 2026: with -1 the MPC stops calling
 process() when an insert is switched off (and sends no effMainsChanged), so a GR meter freezes; with 1 it
 sends effSetBypass and keeps calling process(). The HS wrapper opts in for metered plugins only, passes
 audio dry and lets the meter fall to 0. Made against SDK commit febd2ca.

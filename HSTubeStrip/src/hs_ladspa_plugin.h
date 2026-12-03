@@ -174,7 +174,7 @@ public:
     }
 
     // Insert OFF on the MPC: with soft bypass the host keeps calling process(), so the meter can fall to 0.
-    // Without it the MPC stops calling process() and the meter freezes (probed on the One 19 Nov 2026).
+    // Without it the MPC stops calling process() and the meter freezes (probed on a standalone MPC, 19 Nov 2026).
     bool canBypass() const override { return meterFn_ != nullptr; }
     void setBypass(bool on) override { bypassed_.store(on, std::memory_order_relaxed); }
 
@@ -212,7 +212,7 @@ protected:
 
     // Gain-reduction meter for the skin's Meter widget. The MPC has no level feed from a VST and never polls,
     // so the plugin writes a read-only "GR" param and tells the host it moved (audioMasterAutomate, 30 Hz;
-    // without that the Meter stays at 0, checked on the XL lab and the One 19 Nov 2026). Call once in the
+    // without that the Meter stays at 0, checked on a standalone MPC, 19 Nov 2026). Call once in the
     // derived constructor: the param is appended after every LADSPA port, so no saved index moves.
     // bypassId: a port id whose On means the DSP stopped updating its GR (meter then shows 0).
     void addMeter(float (*grDb)(const void*), const char* bypassId = nullptr, float fullDb = 24.0f)
