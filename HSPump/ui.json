@@ -1,7 +1,7 @@
 {
   "kit": "mpc-red",
   "pages": [
-    { "name": "SQUASH",
+    { "name": "PUMP",
       "controls": [
         { "param": "Input", "widget": "knob" },
         { "param": "Ratio", "widget": "slider", "overlay": "menu" },
