@@ -1,20 +1,20 @@
 {
-  "id": "hs-pump",
-  "name": "HS Pump",
+  "id": "hs-squash",
+  "name": "HS Squash",
   "author": "Henry Skillz",
   "repo": "Holla-Back-Entertainment/hs-mpc-free",
   "collection": "henry-skillz-free",
   "kind": "effect",
   "license": "MIT",
-  "summary": "For MPC Sample firmware 1.4 (developer-tested, not on 1.3). Stepped feedback compressor, 1:1 to 20:1, with an Opto release, attack modifier and output saturation.",
+  "summary": "MPC Sample, firmware 1.3 and 1.4. Modelled on the Empirical Labs PUMP, not affiliated. Stepped feedback compressor, 1:1 to 20:1, with an Opto release, attack modifier and output saturation.",
   "style": "dynamics",
   "tags": [
     "compressor",
     "opto",
     "pumping"
   ],
-  "asset_pattern": "HS-Pump-*-mpc-armv7.zip",
-  "screenshot": "https://raw.githubusercontent.com/Holla-Back-Entertainment/hs-mpc-free/1c874a843cc7f730e26e915139aefff5716fcb44/docs/screenshots/hs-pump.png",
+  "asset_pattern": "HS-Squash-*-mpc-armv7.zip",
+  "screenshot": "https://raw.githubusercontent.com/Holla-Back-Entertainment/hs-mpc-free/f58fdd9b0ad553238dd2c293b486f7878622b8d4/docs/screenshots/hs-squash.png",
   "devices": [
     "mpc-sample"
   ]
