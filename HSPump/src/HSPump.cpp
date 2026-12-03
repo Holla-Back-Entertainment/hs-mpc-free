@@ -1,4 +1,4 @@
-// HS Squash - HS Sample effect ported to the MPC plugin SDK (DSP unchanged, from kit/henryskillz-mpc-sample-mod-kit).
+// HS Pump - HS Sample effect ported to the MPC plugin SDK (DSP unchanged, from kit/henryskillz-mpc-sample-mod-kit).
 // Ids are the auto slugs of the LADSPA port names and are saved in projects: never change them.
 // Every port is exposed. Key In / Key Send and the MOD ports use the HS key bus (hs_env.h). On the Sample all
 // HS effects share one library and so one static bus; on the MPC each effect is its own .so, so the bus lives in
@@ -8,14 +8,14 @@
 #include "hs_ladspa_plugin.h"
 #include "../../shared/hs_level_meter.h"
 
-extern "C" float hs_squash_gr(const void* handle);   // hs_squash.c
+extern "C" float hs_pump_gr(const void* handle);   // hs_pump.c
 
-// GR meter: shared/hs_ladspa_plugin.h addMeter(). hs_squash_gr returns 0 when bypassed.
+// GR meter: shared/hs_ladspa_plugin.h addMeter(). hs_pump_gr returns 0 when bypassed.
 
-class HSSquash : public hs::LadspaEffect
+class HSPump : public hs::LadspaEffect
 {
 public:
-    HSSquash() : hs::LadspaEffect(0x485308, "HS-Squash", MPC_FOURCC('H','s','S','q'), {
+    HSPump() : hs::LadspaEffect(0x485308, "HS-Pump", MPC_FOURCC('H','s','S','q'), {
         {"input_db", "Input"},
         {"ratio_1_2_3_4_6_8_10_12_20", "Ratio", {"1:1", "2:1", "3:1", "4:1", "6:1", "8:1", "10:1", "12:1", "20:1"}, -1, false, 3},
         {"attack_2_1_3_6_10_20_30_40_ms", "Attack", {"0.2 ms", "1 ms", "3 ms", "6 ms", "10 ms", "20 ms", "30 ms", "40 ms"}, -1, false, 3},
@@ -37,9 +37,9 @@ public:
         {"mod_release_ms", "Mod Release", {}, 0},
     })
     {
-        addMeter(hs_squash_gr);
+        addMeter(hs_pump_gr);
     }
 };
 
 // Live top-panel meters, appended after every existing parameter (shared/hs_level_meter.h).
-MPC_PLUGIN_ENTRY(hs::MeteredInOut<HSSquash>)
+MPC_PLUGIN_ENTRY(hs::MeteredInOut<HSPump>)
