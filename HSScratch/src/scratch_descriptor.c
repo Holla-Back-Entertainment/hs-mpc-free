@@ -1,7 +1,7 @@
-/* MPC One port of HS Scratch. The One has no fader, so this wraps the card's hs_scratch descriptor
+/* HS Scratch plugin wrapper. The plugin has no fader to read, so this wraps the card's hs_scratch descriptor
  * (unchanged) with one extra control port, "Scrub" (0..1), placed before the card's three knobs so it is
  * parameter 0 (Q-Link 1). Before every activate/run the wrapper writes Scrub, scaled to the card's 0..127
- * fader range, into hs_fader_value: the symbol the card's ctrl-hook exports on the MPC Sample. The DSP's
+ * fader range, into hs_fader_value: the symbol the card's ctrl-hook exports on the MPC Sample card build. The DSP's
  * own "fader moved" test (value changed since the last block) then grabs on a Scrub change and lets go
  * Release ms after Scrub stops, exactly as with the fader.
  * hs_fader_value is one global for every instance in the process, so the write and the run that reads it
@@ -17,7 +17,7 @@
 volatile int hs_fader_value = 0;   /* hidden by -fvisibility=hidden: never clashes with another .so */
 extern const LADSPA_Descriptor hs_scratch_descriptor;
 
-/* No editor-on-screen gate on the One: grabs are always live. Defined (not left weak) because Mach-O
+/* No editor-on-screen gate in the plugin: grabs are always live. Defined (not left weak) because Mach-O
  * native builds reject undefined weak symbols. */
 int hs_scratch_editing(void) { return 1; }
 
@@ -105,7 +105,7 @@ const LADSPA_Descriptor *ladspa_descriptor(unsigned long index)
                                                   LADSPA_HINT_DEFAULT_0, 0, 1};
             } else {
                 types[p] = in->PortDescriptors[q];
-                names[p] = q == 4 + SC_TRAVEL ? "Travel (s)" : in->PortNames[q];  /* no fader on the One */
+                names[p] = q == 4 + SC_TRAVEL ? "Travel (s)" : in->PortNames[q];  /* no fader in the plugin */
                 hints[p] = in->PortRangeHints[q];
             }
         }
