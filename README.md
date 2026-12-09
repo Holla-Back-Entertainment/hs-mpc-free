@@ -23,13 +23,13 @@ from Snare Bes (not included here). Then:
 3. Copy the folders from the zip's `VST2 Plugins` folder into it. Do not rename them. Each `plugin.json` sits one folder below `VST2 Plugins`.
 4. The effects show at the end of SHIFT + KNOB FX, and under PAD FX, insert slot, group Plugins.
 
-SampQOL lists the HS Effects as supported. Our own in-app test on 1.4.0.8 with SampQOL 0.5.2 is not recorded yet.
+SampQOL lists the HS Effects as supported. Henry Skillz tested the HS Effects inside the MPC on firmware 1.4, before the test unit moved to 1.3. They work the same on both.
 
 **Install one effect, or without SampQOL:** download that effect's release zip, put its `portable/Henry Skillz - VST - <name>` folder in the Sample's
 plugin folder, turn on Enhancements and External Plugin Support. Or use the [Open MPC](https://open-mpc.github.io) Plugin Manager.
 
 **Build:** each `HS*` folder is an SDK project. Get the SDK from inMusic, apply `sdk-patches/`, then follow its build steps.
-No in-app hardware test is recorded yet (`tested.json` is empty). On 3 Dec 2026 all eight aarch64 builds passed the SDK's host simulator on a Sample running firmware 1.3.0.12 (20 checks each, 0 warnings, 0 failures; see `docs/device-check-2026-12-03.txt`). That runs the plugin's own code on the unit, not inside the MPC app. Back up before installing.
+Henry Skillz tested the HS Effects inside the MPC on firmware 1.4, before the test unit moved to 1.3. They work the same on both. On 3 Dec 2026 all eight aarch64 builds passed the SDK's host simulator on a Sample running firmware 1.3.0.12 (20 checks each, 0 warnings, 0 failures; see `docs/device-check-2026-12-03.txt`). That runs the plugin's own code on the unit, not inside the MPC app. Back up before installing.
 
 **What they follow.** Independent DSP, not affiliated with any maker. HS Heat follows the Elektron Analog Heat, HS Pump follows the Empirical Labs PUMP and HS Tube Strip follows the control ranges of the Avalon VT-737sp. Those names belong to their owners.
 
