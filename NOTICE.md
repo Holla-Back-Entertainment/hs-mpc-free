@@ -12,6 +12,8 @@ Akai Professional and MPC are trademarks of their respective owners. Elektron, A
 | `sdk-patches/` | Small patches to that SDK's build tool | MIT, same as the SDK |
 
 ## What is not here
-No code, tables or curves fitted from commercial plug-ins, and no sound content. The other Henry Skillz
-effects (Bus Compressor, Para EQ, Drive Sat, Channel Strip) are not part of this repository.
+No code, tables or curves fitted from commercial plug-ins, and no sound content. The other eight Henry Skillz
+effects (25 Mod, 30 Delay, 40 Effect, Bus Compressor, Channel Strip, Crush, Drive Sat, Para EQ) are
+free binary releases on this repository's Releases page, under the licence in each zip's LICENSE.txt.
+Their source is not in this repository.
 The DSP in this repo is original; where a constant was chosen by ear it is marked "guess" in the source header.

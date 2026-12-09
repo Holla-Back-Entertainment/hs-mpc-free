@@ -1,6 +1,6 @@
 # Henry Skillz free MPC plugins
 
-Eight free effects for the **Akai MPC Sample on firmware 1.4**, built with the official plugin SDK. MIT licensed. Plugins are a firmware 1.4 feature: stock 1.3 cannot load them, and on 1.3 they would need a host that adds plugin support. What a plugin shows on screen depends on what the unit is running. Not claimed for other MPCs.
+Sixteen free effects for the **Akai MPC Sample on firmware 1.4**, built with the official plugin SDK. The first eight below are MIT licensed with source here; the other eight are free binary releases (free to use, including for commercial music; source not published). Plugins are a firmware 1.4 feature: stock 1.3 cannot load them, and on 1.3 they would need a host that adds plugin support. What a plugin shows on screen depends on what the unit is running. Not claimed for other MPCs.
 
 | Plugin | What it does |
 |---|---|
@@ -12,10 +12,18 @@ Eight free effects for the **Akai MPC Sample on firmware 1.4**, built with the o
 | HS Bass Focus | Mono the lows below a crossover, highs untouched |
 | HS Scratch | Scrub the audio with the Scrub knob, with backwards playback |
 | HS Talkbox | Sing in; your pitch picks an in-key synth note and your mouth shapes it |
+| HS 25 Mod | Phaser, tremolo, flying pan, bit grunger, chorus and flanger in one insert (binary) |
+| HS 30 Delay | Three delays of up to 1486 ms, each with feedback, volume and pan (binary) |
+| HS 40 Effect | 52 effect types: chorus, flanger, phaser, delay, reverb, dynamics, EQ, pitch, wah, rotary (binary) |
+| HS Bus Compressor | Bus compressor with a sidechain high-pass (binary) |
+| HS Channel Strip | Console-style channel: filters, 4-band EQ, compressor, gate (binary) |
+| HS Crush | Character compressor: eight curves, Opto mode, detector filters, harmonic distortion (binary) |
+| HS Drive Sat | Saturation with drive and shape controls (binary) |
+| HS Para EQ | Parametric EQ (binary) |
 
 **Install with SampQOL OS (firmware 1.4.0.8):** download
 [`HS-Effects-1.0.0-SampQOL.zip`](https://github.com/Holla-Back-Entertainment/hs-mpc-free/releases/tag/hs-effects-sampqol-v1.0.0):
-all eight effects in the layout the SampQOL manual asks for. Get [SampQOL OS 0.5.2 or newer](https://github.com/snarebes/SampQOL-OS/releases)
+all sixteen effects in the layout the SampQOL manual asks for. Get [SampQOL OS 0.5.2 or newer](https://github.com/snarebes/SampQOL-OS/releases)
 from Snare Bes (not included here). Then:
 
 1. One time only, on the MPC: SHIFT + PAD 8 (MIDI Config). Set Dev Enhancements (Beta) to On, then Custom Plug-In Support to On. Push B3 (OK) at each message.
