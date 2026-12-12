@@ -1,0 +1,85 @@
+In-app test of the HS Effects on firmware 1.4.0.8 with SampQOL 0.5.2
+Date: 12 December 2026
+Place: MPC Sample emulator (lab/virtual-mpc-sample), not a physical unit.
+
+Result in one line
+Four of the sixteen effects loaded as inserts, drew their controls, changed values
+from the knobs and changed the sound. The check ran in the emulator only.
+No physical 1.4.0.8 Sample was available, so hardware is still unverified.
+
+What was used
+- Firmware 1.4.0.8 lab profile, built from MPCSAMPLE-1.4.0.8-update.img
+  (sha256 c9a3adeb23e247e702b11974e982b82f3e95cc9e33f3e176bdf6411939a3d280).
+- SampQOL OS 0.5.2 from the SD card launcher. /tmp/mpcqol.log shows 0.5.2 running.
+- All 16 HS Effects from HS-Effects-1.0.0-SampQOL.zip in `VST2 Plugins` (16 folders).
+  SampQOL logged `vstcheck: first scan 0 ms, 0 misplaced`.
+- The card starts stock unless the card launcher is run. The emulator does not show
+  the start prompt, so the launcher was started over SSH.
+
+Setting the plugin support on
+- SHIFT + PAD 8 opened MIDI Config. No MIDI hardware was needed for the test.
+- Dev Enhancements (Beta): Off to On, then B3 (OK) on the beta message.
+- Custom Plug-In Support: Off to On, then B3 (OK) on the warning.
+- The setting took effect without a power cycle: the Plugins group was in the
+  insert picker straight away.
+
+How each effect was loaded
+PAD FX, then an insert slot, then the group Plugins, then the effect. The picker
+listed all sixteen: HS 25 Mod, HS 30 Delay, HS 40 Effect, HS Bass Focus, HS Bus
+Compressor, HS Channel Strip, HS Crush, HS Drive Sat, HS HF Exciter, HS Heat,
+HS Para EQ, HS Pump, HS Saturator, HS Scratch, HS Talkbox, HS Tube Strip.
+No effect was missing and none was greyed out.
+
+What each page showed
+The app draws its own insert page, not a bitmap faceplate: effect name, slot,
+parameter names and values, and three knob tabs. The labels come from the
+effect: HS Heat shows Circuit, Drive, Wet; HS Crush shows Input, Attack, Release,
+Output, Ratio, Detector; HS Saturator shows Drive, Tone, Mix plus In, Out and FX
+meters; HS Talkbox shows Key, Scale, Synth, Octave, Harmony, Glide. Bypass is on
+the page and works.
+
+Effects tested
+1. HS Heat, slot 1. Drive 2 to 64. Wet 0.0 dB.
+   Sound: 6 pad hits, 9 s capture, peak 16951, RMS 1482.
+   Bypassed: same hits, peak 5706, RMS 452.
+   The effect changed the sound and made it louder.
+2. HS Crush, slot 2. Input 5.0 to 7.9.
+   Sound: peak 32767, RMS 819 (input driven high, output clipped).
+   Bypassed: peak 12454, RMS 1191.
+   The effect changed the sound.
+3. HS Saturator, slot 3. Drive 6.0 to 22.3.
+   Its own meters moved while pads played: In -15.0 dB, Out -15.0 dB, FX -17.8 dB.
+   Sound: peak 26727, RMS 2437.
+   Audio reaches the plugin and comes out of it.
+4. HS Talkbox, slot 4. Scale Minor to Min Pent.
+   Sound: peak 11099, RMS 1507.
+   Bypassed: peak 26990, RMS 2485.
+   The effect changed the sound.
+
+How the sound was measured
+The emulator's panel PCM stream (127.0.0.1:5557) was recorded as s16le stereo at
+44.1 kHz while pads 1 to 3 were hit from the panel. Peak and RMS are from those
+files. This is the app's own output after the insert chain, and the same stream
+the panel page plays.
+
+What this does not show
+- No physical MPC Sample. Nothing here was heard on hardware, and no real unit's
+  audio path, latency or CPU load was measured.
+- No bitmap faceplate was seen for any effect. The insert page is text and tabs.
+- The pads came from the panel, not from a finger on a pad. Velocity was fixed.
+- The project was a factory kit that already played. Loading a plugin on a
+  project saved before the plugin existed was not tested.
+- Long sessions, project reload, and the autosave of plugin settings were not
+  tested.
+- The SampQOL start prompt (B1 Start, B3 Cancel) was not seen; the launcher was
+  started by hand in the emulator.
+
+To repeat it
+cd lab/virtual-mpc-sample
+MPC_FIRMWARE=1.4.0.8 python3 lab.py run
+MPC_FIRMWARE=1.4.0.8 python3 lab.py ssh 'sh "/media/MPC SAMPLE/autorun.sh"'
+Then on the panel (http://127.0.0.1:8765/): SHIFT, PAD 8, turn DATA to Dev
+Enhancements, push, turn, SCREEN 3 (OK), then the same for Custom Plug-In
+Support. PAD FX, slot, Plugins, effect.
+
+Screenshots: docs/screenshots/in-app-test-2026-12-12/
