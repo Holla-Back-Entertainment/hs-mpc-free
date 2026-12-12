@@ -2,6 +2,8 @@
 
 Sixteen free effects for the **Akai MPC Sample on firmware 1.4**, built with the official plugin SDK. The first eight below are MIT licensed with source here; the other eight are free binary releases (free to use, including for commercial music; source not published). Plugins are a firmware 1.4 feature: stock 1.3 cannot load them, and on 1.3 they would need a host that adds plugin support. What a plugin shows on screen depends on what the unit is running. Not claimed for other MPCs.
 
+**MPC Sample firmware 1.3:** For effects that run from the SD card under SampQOL, see the [card-host effects repository](https://github.com/Holla-Back-Entertainment/henryskillz-mpc-sample-mod-kit) or open the [web installer](https://holla-back-entertainment.github.io/henryskillz-mpc-sample-mod-kit/install/).
+
 | Plugin | What it does |
 |---|---|
 | HS Saturator | Soft-clip saturation with Tone and Mix |
